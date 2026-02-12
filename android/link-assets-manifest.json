@@ -1,0 +1,13 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/Montserrat-VariableFont_wght.ttf",
+      "sha1": "a917c65005395d25b01713c6e4d6eae54fb80ad1"
+    },
+    {
+      "path": "assets/music/bg.mp3",
+      "sha1": "e684140d7a06c1d7614b07d8149ff986a9b2fa28"
+    }
+  ]
+}

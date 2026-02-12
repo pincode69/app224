@@ -1,45 +1,34 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useEffect, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import RootNavigator from './_layout';
+import LaunchScreen from './src/srceens/Launch';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+// import { MANAGER } from './manager';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  const [showLaunch, setShowLaunch] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const init = async () => {
+      // await playSound();
+      const wasOnLaunch = await AsyncStorage.getItem('wasOnLaunch');
+      setShowLaunch(wasOnLaunch !== 'true');
+    };
+
+    init();
+  }, []);
+
+  if (showLaunch === null) return null;
+
+  if (showLaunch) {
+    return <LaunchScreen onFinish={() => setShowLaunch(false)} />;
+  }
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <RootNavigator />
+
+    // <MANAGER />
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
